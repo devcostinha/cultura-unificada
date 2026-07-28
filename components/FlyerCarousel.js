@@ -7,11 +7,9 @@ import styles from "./FlyerCarousel.module.css";
 
 const PAGE_SIZE = 6;
 
-// Dois dias atrás — eventos mais velhos que isso não aparecem mais
-function limiteData() {
-  const d = new Date();
-  d.setDate(d.getDate() - 2);
-  return d.toISOString().slice(0, 10);
+// Hoje — só mostra eventos a partir de hoje, ordenados pelo mais próximo
+function dataHoje() {
+  return new Date().toISOString().slice(0, 10);
 }
 
 export default function FlyerCarousel() {
@@ -28,7 +26,7 @@ export default function FlyerCarousel() {
     const { data, error, count } = await supabase
       .from("eventos")
       .select("*", { count: "exact" })
-      .gte("data_evento", limiteData())
+      .gte("data_evento", dataHoje())
       .order("data_evento", { ascending: true })
       .range(from, to);
 

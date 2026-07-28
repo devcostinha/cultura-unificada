@@ -78,9 +78,9 @@ export default function MapaPage() {
       <div className={styles.headerRow}>
         <div>
           <h1 className="heading">Mapeamento Cultural</h1>
-          <p className="text-muted" style={{ margin: 0, maxWidth: 600 }}>
-            Espaços, saraus, coletivos e projetos sociais da Zona Leste,
-            marcados no mapa pela própria comunidade.
+          <p className="text-muted" style={{ margin: 0, maxWidth: 640 }}>
+            Espaços culturais, saraus, coletivos, gastronomia, pontos históricos
+            e turísticos da Zona Leste — marcados pela própria comunidade.
           </p>
         </div>
         <button type="button" className="btn btn-primary" onClick={handleAdicionarClick}>
@@ -164,7 +164,22 @@ export default function MapaPage() {
         </div>
       )}
 
-      {!carregando && projetosFiltrados.length === 0 && !loadError && isLoaded && (
+      {!carregando && projetos.length === 0 && !loadError && isLoaded && (
+        <div className="card" style={{ marginTop: 16, padding: "36px 28px", borderLeft: "4px solid var(--color-primary)" }}>
+          <p style={{ fontSize: "1.5rem", margin: "0 0 8px" }}>🗺️ Mapa em construção com a comunidade</p>
+          <p className="text-muted" style={{ margin: "0 0 16px", maxWidth: 560 }}>
+            O mapeamento está sendo construído junto com a galera da Zona Leste.
+            Em breve vão aparecer aqui: espaços culturais, gastronomia, pontos históricos,
+            pontos turísticos oficiais e comunitários, coletivos e muito mais.
+            Você pode ser o primeiro a marcar seu espaço!
+          </p>
+          <button type="button" className="btn btn-primary" onClick={handleAdicionarClick}>
+            + Adicionar meu espaço
+          </button>
+        </div>
+      )}
+
+      {!carregando && projetos.length > 0 && projetosFiltrados.length === 0 && !loadError && isLoaded && (
         <div className="empty-state card" style={{ marginTop: 16 }}>
           Nenhum projeto encontrado com esses filtros.
         </div>

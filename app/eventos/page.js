@@ -9,10 +9,8 @@ import styles from "./page.module.css";
 
 const PAGE_SIZE = 18;
 
-function limiteData() {
-  const d = new Date();
-  d.setDate(d.getDate() - 2);
-  return d.toISOString().slice(0, 10);
+function dataHoje() {
+  return new Date().toISOString().slice(0, 10);
 }
 
 const ICONES_CATEGORIA = {
@@ -36,7 +34,7 @@ export default function EventosPage() {
     const { data, error, count } = await supabase
       .from("eventos")
       .select("*", { count: "exact" })
-      .gte("data_evento", limiteData())
+      .gte("data_evento", dataHoje())
       .order("data_evento", { ascending: true })
       .range(from, to);
 
@@ -120,6 +118,7 @@ export default function EventosPage() {
           user={user}
           onClose={() => setModalAberto(false)}
           onCreated={() => carregar()}
+          limitarPosts={true}
         />
       )}
     </div>

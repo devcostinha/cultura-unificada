@@ -101,10 +101,12 @@ export default function PerfilPage() {
     <div className={`container ${styles.wrap}`}>
       <div className={styles.headerRow}>
         <div>
-          <h1 className="heading">Meu perfil de artista</h1>
-          <p className="text-muted" style={{ margin: 0 }}>
-            Esses dados aparecem na sua página pública e nos seus eventos
-            cadastrados no Calendário Unificado.
+          <h1 className="heading">Cadastro</h1>
+          <p style={{ margin: "4px 0 0", fontWeight: 700, fontSize: "1.05rem" }}>
+            Cadastro de Artistas
+          </p>
+          <p className="text-muted" style={{ margin: "4px 0 0" }}>
+            Área de atuação e bairro aparecem na sua página pública e nos seus eventos.
           </p>
         </div>
       </div>

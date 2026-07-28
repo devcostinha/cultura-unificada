@@ -2,11 +2,6 @@
    LANDING PAGE
    ==================================================================== */
 
-/*
-  FOTO DE FUNDO DO HERO
-  Troque a URL abaixo pela foto da sua quebrada.
-  Dica: use uma imagem de no mínimo 1920px de largura pra não pixelar.
-*/
 .hero {
   padding: 130px 0 100px;
   position: relative;
@@ -18,18 +13,11 @@
   color: #fff6ee;
 }
 
-/* Degradê transparente na frente da foto, do escuro (esquerda/baixo)
-   pro laranja queimado, pra o texto ficar sempre legível */
 .hero::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    135deg,
-    rgba(0, 0, 0, 0.82) 0%,
-    rgba(0, 0, 0, 0.60) 55%,
-    rgba(0, 0, 0, 0.35) 100%
-  );
+  background: linear-gradient(135deg, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.60) 55%, rgba(0,0,0,0.35) 100%);
   z-index: 1;
 }
 
@@ -43,8 +31,8 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(255, 246, 238, 0.15);
-  border: 1px solid rgba(255, 246, 238, 0.4);
+  background: rgba(255,246,238,0.15);
+  border: 1px solid rgba(255,246,238,0.4);
   padding: 6px 16px;
   border-radius: 999px;
   font-size: 0.8rem;
@@ -52,6 +40,7 @@
   margin-bottom: 22px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+  animation: fadeInDown 0.7s ease both;
 }
 
 .heroTitle {
@@ -60,6 +49,7 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
   line-height: 1.0;
+  animation: fadeInUp 0.7s 0.1s ease both;
 }
 
 .heroSubtitle {
@@ -68,26 +58,119 @@
   margin-bottom: 36px;
   max-width: 580px;
   line-height: 1.6;
+  animation: fadeInUp 0.7s 0.2s ease both;
 }
 
 .heroActions {
   display: flex;
   gap: 14px;
   flex-wrap: wrap;
+  animation: fadeInUp 0.7s 0.3s ease both;
+}
+
+/* ── Pilares ── */
+.pilaresGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.pilarCard {
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 24px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--color-text);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  cursor: pointer;
+  animation: fadeInUp var(--pilar-delay, 0s) ease both;
+  position: relative;
+  overflow: hidden;
+}
+
+.pilarCard::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: var(--pilar-cor, var(--color-primary));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.pilarCard:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--pilar-cor, var(--color-primary));
+}
+
+.pilarCard:hover::after {
+  transform: scaleX(1);
 }
 
 .pillarIcon {
   font-size: 1.8rem;
-  margin-bottom: 14px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 56px;
-  height: 56px;
+  width: 52px;
+  height: 52px;
   border-radius: var(--radius-md);
   background: var(--gradient-soft);
+  flex-shrink: 0;
 }
 
+.pilarTitle {
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.pilarItems {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.pilarItems li {
+  font-size: 0.82rem;
+  color: var(--color-text-muted);
+  padding-left: 12px;
+  position: relative;
+}
+
+.pilarItems li::before {
+  content: '·';
+  position: absolute;
+  left: 0;
+  color: var(--pilar-cor, var(--color-primary));
+  font-weight: 900;
+}
+
+.pilarArrow {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--pilar-cor, var(--color-primary));
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  transform: translateX(-4px);
+}
+
+.pilarCard:hover .pilarArrow {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* ── Eventos ── */
 .eventsHeader {
   display: flex;
   justify-content: space-between;
@@ -97,12 +180,50 @@
   gap: 12px;
 }
 
+/* ── Missão ── */
 .missionBlock {
   background: var(--gradient-soft);
   border-radius: var(--radius-lg);
   padding: 48px;
 }
 
+/* ── Feedback ── */
+.feedbackBanner {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-left: 5px solid var(--color-primary);
+  border-radius: var(--radius-md);
+  padding: 28px 32px;
+  flex-wrap: wrap;
+}
+
+.feedbackIcone {
+  font-size: 2.4rem;
+  flex-shrink: 0;
+  animation: pulse 2.5s ease-in-out infinite;
+}
+
+.feedbackTexto {
+  flex: 1;
+  min-width: 200px;
+}
+
+.feedbackTexto h3 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin: 0 0 4px;
+}
+
+.feedbackTexto p {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+/* ── CTA Final ── */
 .ctaBanner {
   background: var(--gradient-hero);
   color: var(--color-text-on-gradient);
@@ -111,27 +232,43 @@
   text-align: center;
 }
 
-/* ======================================================================
-   DESKTOP (min-width: 769px)
-   ====================================================================== */
-@media (min-width: 769px) {
-  .heroTitle {
-    font-size: 6rem;
-  }
+/* ── Animações keyframes ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ======================================================================
-   MOBILE (max-width: 768px)
-   ====================================================================== */
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.12); }
+}
+
+/* ── Desktop ── */
+@media (min-width: 769px) {
+  .heroTitle { font-size: 6rem; }
+}
+
+/* ── Tablet ── */
+@media (max-width: 1024px) {
+  .pilaresGrid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ── Mobile ── */
 @media (max-width: 768px) {
   .hero {
     padding: 56px 0 48px;
     background-attachment: scroll;
-    background-position: center center;
   }
 
+  .pilaresGrid { grid-template-columns: 1fr; }
+
   .missionBlock,
-  .ctaBanner {
-    padding: 32px 22px;
-  }
+  .ctaBanner { padding: 32px 22px; }
+
+  .feedbackBanner { padding: 20px; flex-direction: column; align-items: flex-start; }
 }

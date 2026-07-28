@@ -17,7 +17,7 @@ const VAZIO = {
   link: "",
 };
 
-export default function EventFormModal({ user, onClose, onCreated }) {
+export default function EventFormModal({ user, onClose, onCreated, limitarPosts = false }) {
   const [form, setForm] = useState(VAZIO);
   const [arquivo, setArquivo] = useState(null);
   const [previewUrl, setPreviewUrl] = useState("");
@@ -55,6 +55,23 @@ export default function EventFormModal({ user, onClose, onCreated }) {
     e.preventDefault();
     setErro("");
     setEnviando(true);
+
+    // Verifica limite de 6 posts por dia (apenas quando limitarPosts=true)
+    if (limitarPosts) {
+      const hoje = new Date().toISOString().slice(0, 10);
+      const { count, error: countError } = await supabase
+        .from("eventos")
+        .select("*", { count: "exact", head: true })
+        .eq("user_id", user.id)
+        .gte("created_at", `${hoje}T00:00:00`)
+        .lte("created_at", `${hoje}T23:59:59`);
+
+      if (!countError && count >= 6) {
+        setErro("Limite de 6 posts por dia atingido. Você pode adicionar mais amanhã!");
+        setEnviando(false);
+        return;
+      }
+    }
 
     let imagem_url = null;
 
@@ -205,9 +222,8 @@ export default function EventFormModal({ user, onClose, onCreated }) {
 
           {/* Dica de formato */}
           <div className={styles.dica}>
-            📐 <strong>Formato recomendado:</strong> imagem vertical{" "}
-            <strong>1080 × 1920 px</strong> (Stories do Instagram) ou quadrada{" "}
-            <strong>1080 × 1080 px</strong>. JPG ou PNG, até 8 MB.
+            📐 <strong>Obs:</strong> o flyer deve ser <strong>PNG ou JPEG</strong> e deve ser{" "}
+            <strong>1080 × 1080 px</strong>. Até 8 MB.
           </div>
 
           {!previewUrl ? (
@@ -218,7 +234,7 @@ export default function EventFormModal({ user, onClose, onCreated }) {
                 id="flyer-input"
                 ref={inputFileRef}
                 type="file"
-                accept="image/*"
+                accept="image/png,image/jpeg"
                 onChange={handleFileChange}
                 className={styles.inputHidden}
               />
