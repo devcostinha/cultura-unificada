@@ -1,70 +1,42 @@
 # Cultura Unificada
 
-Plataforma digital para artistas e agentes culturais da Zona Leste de São Paulo: cadastro de artistas, Calendário Unificado de eventos, Mapeamento Cultural interativo e Editais Abertos.
+**Uma plataforma para descobrir e organizar a cultura na Zona Leste de São Paulo.**
 
-Construída em Next.js 15 (App Router) + Supabase (Auth, Postgres, Realtime) + Google Maps.
+O Cultura Unificada reúne artistas, eventos, editais, cursos e iniciativas culturais. O projeto nasceu com foco na Zona Leste e busca facilitar o acesso a essas informações e servir de base para outros territórios.
 
-## 1. Pré-requisitos
+[Conheça a plataforma](https://cultura-unificada.vercel.app/) · [Contribuição](CONTRIBUTING.md) · [Segurança](SECURITY.md) · [Roadmap](ROADMAP.md)
 
-- Node.js 18.18 ou superior
-- Uma conta gratuita em [supabase.com](https://supabase.com)
-- Uma chave de API do Google Maps ([console.cloud.google.com](https://console.cloud.google.com/google/maps-apis))
+## Funcionalidades
 
-## 2. Configurar o Supabase
+| Área | Recursos |
+| --- | --- |
+| Artistas | Catálogo e cadastro de artistas e agentes culturais |
+| Agenda e mapa | Calendário de eventos e mapa de iniciativas culturais |
+| Oportunidades | Editais, orientação sobre inscrições e cursos |
+| Participação | Cadastro, autenticação, recuperação de senha, perfil e sugestões |
+| Gestão | Painel administrativo e materiais de divulgação |
 
-1. Crie um projeto novo em supabase.com.
-2. Abra **SQL Editor** e cole o conteúdo inteiro de `supabase/schema.sql`. Execute.
-   Isso cria as 4 tabelas (`artistas`, `eventos`, `editais`, `projetos_mapa`), os índices, as políticas de Row Level Security e ativa o Realtime.
-3. Em **Authentication > Providers**, confirme que "Email" está habilitado (é o padrão).
-4. Em **Authentication > URL Configuration**, adicione a URL do seu site (local e de produção) em "Site URL" e "Redirect URLs" — necessário para o fluxo de recuperação de senha funcionar.
-5. Em **Project Settings > API**, copie a **Project URL** e a **anon public key**.
+## Instalação local
 
-## 3. Configurar o Google Maps
+Requisitos: Git, Node.js 18.18 ou superior, npm e um projeto Supabase vazio. O mapa utiliza a Maps JavaScript API.
 
-1. Crie/abra um projeto no Google Cloud Console.
-2. Ative a API **Maps JavaScript API**.
-3. Crie uma chave de API e restrinja-a por domínio HTTP (seu domínio de produção + `localhost` para testes).
+1. Clone o repositório com `git clone https://github.com/devcostinha/cultura-unificada.git` e abra a pasta `cultura-unificada`.
+2. No SQL Editor do Supabase, execute `supabase/schema.sql`. Aplique `migration_roles.sql` antes de `migration_admin_v2.sql` e execute também `migration_flyers.sql`, `cursos.sql` e `sugestoes.sql`. Os scripts ficam em [supabase/](supabase/).
+3. Ative o provedor de e-mail no Supabase Auth e configure a URL do site e os redirecionamentos de recuperação de senha. Para o mapa, habilite a Maps JavaScript API e restrinja a chave aos domínios autorizados.
+4. Copie [`.env.example`](.env.example) para `.env.local`. Preencha `NEXT_PUBLIC_SUPABASE_URL` e `NEXT_PUBLIC_SUPABASE_ANON_KEY` com os valores públicos do projeto. Use `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` para o mapa. Mantenha `.env.local` fora do Git.
+5. Rode `npm install` e `npm run dev`. Abra [localhost:3000](http://localhost:3000).
 
-## 4. Variáveis de ambiente
+Na Vercel, configure as mesmas variáveis no projeto e adicione o domínio de produção aos redirecionamentos do Supabase Auth.
 
-Copie `.env.example` para `.env.local` e preencha com os valores reais obtidos acima:
+## Arquitetura e adaptação
 
-```
-NEXT_PUBLIC_SUPABASE_URL=...
-NEXT_PUBLIC_SUPABASE_ANON_KEY=...
-NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=...
-```
+- [app/](app/) contém as rotas com Next.js 15 e App Router.
+- [components/](components/) reúne os componentes React compartilhados.
+- [lib/](lib/) concentra integração com Supabase, mapa, categorias e bairros.
+- [supabase/](supabase/) reúne o esquema PostgreSQL, políticas de acesso e scripts dos módulos.
 
-`.env.local` nunca deve ser commitado (já está no `.gitignore`).
+Para adaptar o projeto a outro território, revise bairros e categorias em `lib/` e configure uma instância própria do banco. Use registros fictícios no ambiente de desenvolvimento.
 
-## 5. Rodar localmente
+## Licença
 
-```bash
-npm install
-npm run dev
-```
-
-Acesse `http://localhost:3000`.
-
-## 6. Deploy na Vercel
-
-1. Suba o projeto para um repositório Git (GitHub, GitLab ou Bitbucket).
-2. Em [vercel.com](https://vercel.com), clique em **Add New > Project** e importe o repositório. O Next.js é detectado automaticamente — não é preciso `vercel.json`.
-3. Em **Settings > Environment Variables**, adicione as três variáveis do passo 4 (mesmos nomes e valores do `.env.local`).
-4. Clique em **Deploy**.
-5. Depois do primeiro deploy, volte ao Supabase (**Authentication > URL Configuration**) e adicione a URL final da Vercel em "Site URL"/"Redirect URLs".
-
-## Estrutura do projeto
-
-Ver lista completa de arquivos na mensagem de entrega. Resumo das pastas:
-
-- `app/` — páginas (App Router): landing, login/registro/recuperação de senha, artistas, calendário, editais, mapa, cursos, como-acessar-editais, sugestões, perfil, admin.
-- `components/` — componentes reutilizáveis (Navbar, Footer, cards, modais de formulário, notificações, FlyerCarousel, InstallButton).
-- `lib/` — cliente Supabase, AuthProvider, constantes (bairros da Zona Leste, categorias), notificações, configuração do Google Maps.
-- `supabase/` — schema completo, migrations (roles, flyers, admin v2), tabelas de sugestões e cursos, dados de exemplo.
-
-## Notas de segurança
-
-- Nenhuma credencial real está nos arquivos do projeto — apenas placeholders em `.env.example`.
-- Row Level Security está ativo em todas as tabelas: qualquer pessoa pode ler os dados públicos, mas só o autor de um registro pode editá-lo ou excluí-lo.
-- Dependências auditadas via `npm audit` no momento da entrega: 0 vulnerabilidades conhecidas (Next.js 15.5.19 + override de `postcss` para a versão corrigida).
+A licença de redistribuição está em revisão.
